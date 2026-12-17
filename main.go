@@ -52,7 +52,7 @@ func main() {
 	device, err := container.GetFirstDevice(ctx)
 	if err != nil { log.Fatal(err) }
 	client := whatsmeow.NewClient(device, waLog.Stdout("Bot", "WARN", true))
-	if proxy := os.Getenv("MUSE_PROXY"); proxy != "" { client.SetProxyAddress(proxy, true) }
+	if proxy := os.Getenv("MUSE_PROXY"); proxy != "" { client.SetProxyAddress(proxy) }
 	b := &bot{client: client, queue: make(chan job, 30)}
 	client.AddEventHandler(b.handle)
 	if err := client.Connect(); err != nil { log.Fatal(err) }
